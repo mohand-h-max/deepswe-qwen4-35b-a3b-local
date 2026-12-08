@@ -1,0 +1,86 @@
+---
+pretty_name: "DeepSWE 1.1 — Qwen4-35B-A3B local evaluation"
+tags:
+- benchmark
+- evaluation
+- coding-agents
+- deepswe
+- qwen4
+configs:
+- config_name: default
+  data_files:
+  - split: test
+    path: data/results.csv
+---
+
+# DeepSWE 1.1 with Qwen4-35B-A3B on an RTX 3090
+
+**32.74% pass@1 (37/113)** in one independent local run on December 8, 2026.
+The evaluated model was Qwen4-35B-A3B with Unsloth's **UD-IQ4_XS GGUF**,
+reasoning effort **high**, and a **131,072-token context**. The full run took
+about **20 hours and 6 minutes**.
+
+| Setting | Value |
+|---|---|
+| Benchmark | [DeepSWE 1.1](https://github.com/datacurve-ai/deep-swe/tree/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea), all 113 tasks, one attempt per task |
+| Agent and scoring | mini-swe-agent 2.4.6, Pier 0.3.1, Docker on WSL 2, isolated v1.1 verifier |
+| Base weights | [Unsloth UD-IQ4_XS GGUF, revision 85a51187](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ4_XS), with a local Strata repack |
+| Host | GeForce RTX 3090 (24 GiB), Ryzen 7 7800X3D, 32 GiB system memory |
+| Serving | Strata q4-lite with CUDA 13, int8 KV cache, experts mapped from GGUF |
+| Sampling | Temperature 1.0, top-p 0.95, top-k 20, up to 8,192 output tokens per request |
+
+## MTP build
+
+The server used the local **mtp-1207** build, converted to Strata's native
+Q8_0/Q8_0 draft layer from the
+[Unsloth Q8_0 MTP sidecar at revision 400b9113](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/400b9113d44de8dfb8541a690aebbeaf8f597d3b/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf).
+The local sidecar's SHA-256 matches that revision. The benchmark log records
+`--spec 3 --spec-min-p 0.5`, and Strata accepted about 79.3% of proposed draft
+tokens. The source GGUF and converted draft-weight fingerprints are recorded in
+[run.json](run.json).
+
+## Scoring and caveats
+
+- The isolated verifier validated **37 patches** and scored the other **76** as zero.
+- **28** trials raised an agent error. In **27**, the context window was exhausted.
+  Two of those trials already had a committed patch that passed verification, so
+  they count among the 37 passes. One other trial reported a nonzero agent exit.
+- Among the 76 zero-reward trials, 50 finished without an agent error, 25 exhausted
+  the context window, and one had the other agent exit error.
+- The wrapper reported the agent errors after writing the results. All 113 trials
+  have final records. This is a single local run. The [Datacurve methodology](https://arxiv.org/html/2607.07946#S5)
+  aggregates approximately four runs per configuration for its leaderboard.
+
+## Token accounting
+
+| Counter | Strata server log | Pier agent accounting |
+|---|---:|---:|
+| Input tokens | 514,619,946 | 509,517,348 |
+| Cached input tokens | 508,759,034 | 503,658,708 |
+| Generated output tokens | 5,792,504 | 5,794,315 |
+
+The sources report separate measurements. The per-task CSV uses Pier's
+counters, and the request-level CSV uses the Strata server counters.
+The server reused **98.86%** of the prompt tokens across **8,500** logged
+requests. The aggregate prefill throughput, measured on uncached tokens, was
+**1,974 tok/s**. Aggregate decode throughput was **243 tok/s**. Each throughput
+is the total token count divided by the summed stage duration.
+
+## Files
+
+- [data/results.csv](data/results.csv) has one row per trial, with the verifier
+  reward, agent outcome, test counts, wall time and Pier token counters.
+- [logs/evaluation.log](logs/evaluation.log) is a chronological journal derived
+  from the trial records.
+- [logs/strata-throughput.csv](logs/strata-throughput.csv) contains the numeric
+  counters extracted from Strata's request summary lines.
+- [run.json](run.json) records the configuration, revisions, checksums and totals.
+- [SHA256SUMS](SHA256SUMS) contains checksums of the published files.
+
+For a comparable rerun, pin the benchmark revision and model fingerprints above,
+serve the recorded model and context with MTP enabled, and run Pier sequentially
+with one mini-swe-agent attempt per task and the isolated verifier. See the
+[DeepSWE run guide](https://deepswe.datacurve.ai/run) for the harness setup.
+
+Mirrors: [GitHub](https://github.com/mohand-h-max/deepswe-qwen4-35b-a3b-local) ·
+[Hugging Face](https://huggingface.co/datasets/MohandH/deepswe-qwen4-35b-a3b-local).
