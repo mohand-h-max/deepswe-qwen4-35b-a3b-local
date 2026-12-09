@@ -1,0 +1,5 @@
+task_id,run_id,reason,cancelled_at_utc
+anko-default-function-arguments,20261208-215135,operator_pause,2026-12-08T21:28:10.242784Z
+goreleaser-retry-publish-auditing,20261208-223128,docker_network_failure,2026-12-09T03:07:06.424144Z
+scriggo-method-declarations,20261209-040733,wsl_vhdx_compaction_pause,2026-12-09T13:18:18.626286Z
+wazero-multi-module-snapshots,20261209-142736,docker_network_failure,2026-12-09T17:15:17.785261Z

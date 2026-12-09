@@ -1,0 +1,134 @@
+{
+  "benchmark": {
+    "attempts_per_task": 1,
+    "environment": "Docker on WSL 2; v1.1 isolated verifier",
+    "harness": "mini-swe-agent 2.4.6",
+    "max_concurrent_trials": 1,
+    "name": "DeepSWE",
+    "orchestrator": "Pier 0.3.1",
+    "repo": "https://github.com/datacurve-ai/deep-swe",
+    "revision": "0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea",
+    "tasks": 113,
+    "version": "1.1",
+    "docker_version": "29.9.3"
+  },
+  "model": {
+    "base_repo": "Qwen/Qwen4-35B-A3B",
+    "context_tokens": 262144,
+    "gguf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "name": "Qwen4-35B-A3B",
+    "output_limit_per_request_tokens": 8192,
+    "quantization": "Unsloth UD-IQ4_XS",
+    "reasoning_effort": "high",
+    "source_gguf_revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "runtime": {
+    "cpu": "AMD Ryzen 7 7800X3D",
+    "engine": "Strata (strata-q4-lite, CUDA 13)",
+    "expert_loading": "mmap",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "host_os": "Windows 11 Pro",
+    "kv_cache": "int8",
+    "kv_resident_cells": 32768,
+    "mtp": {
+      "enabled": true,
+      "local_build": "mtp-1207",
+      "minimum_draft_probability": 0.5,
+      "runtime_weights": "native Q8_0/Q8_0",
+      "source_file": "MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf",
+      "source_quantization": "Q8_0",
+      "source_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "source_revision": "400b9113d44de8dfb8541a690aebbeaf8f597d3b",
+      "speculative_tokens": 3
+    },
+    "prefill_batch_tokens": 4096,
+    "ram_gib": 32,
+    "vram_gib": 24,
+    "vram_reserve_mib": 512
+  },
+  "results": {
+    "trials": 113,
+    "validated_patches": 55,
+    "failed_verifications_with_completed_agent": 58,
+    "pass_at_1": 0.48672566371681414,
+    "agent_errors": 0,
+    "context_window_exhaustions": 0,
+    "cancelled_and_replayed_trials": 4,
+    "total_trial_records": 117,
+    "wall_time_seconds": 76192.604,
+    "sum_chunk_elapsed_seconds": 75273.269
+  },
+  "comparison_128k_high": {
+    "trials": 113,
+    "validated_patches": 37,
+    "pass_at_1": 0.3274336283185841,
+    "gained": 27,
+    "lost": 9,
+    "context_exhaustions_at_128k": 27,
+    "passed_at_256k_after_context_exhaustion_at_128k": 13
+  },
+  "token_accounting": {
+    "pier_scored_trials": {
+      "pier_input_tokens": 646308507,
+      "pier_cached_input_tokens": 640075832,
+      "pier_output_tokens": 6084353
+    },
+    "strata_all_requests": {
+      "input_tokens": 653089000,
+      "cached_input_tokens": 646806680,
+      "uncached_input_tokens": 6282320,
+      "output_tokens": 6137276,
+      "requests": 9360,
+      "peak_logged_prompt_tokens": 239132,
+      "cached_input_percent": 99.04,
+      "prefill_tokens_per_second": 1828.3,
+      "decode_tokens_per_second": 236.9,
+      "mtp_draft_acceptance_percent": 78.76
+    }
+  },
+  "chunks": [
+    {
+      "run_id": "20261208-215135",
+      "trial_records": 6,
+      "scored_trials": 5,
+      "started_at_utc": "2026-12-08T20:52:06.390027+00:00",
+      "finished_at_utc": "2026-12-08T21:28:10.242784+00:00",
+      "elapsed_seconds": 2163.853
+    },
+    {
+      "run_id": "20261208-223128",
+      "trial_records": 31,
+      "scored_trials": 30,
+      "started_at_utc": "2026-12-08T21:31:59.805571+00:00",
+      "finished_at_utc": "2026-12-09T03:07:06.424144+00:00",
+      "elapsed_seconds": 20106.619
+    },
+    {
+      "run_id": "20261209-040733",
+      "trial_records": 53,
+      "scored_trials": 52,
+      "started_at_utc": "2026-12-09T03:08:00.829248+00:00",
+      "finished_at_utc": "2026-12-09T13:18:18.626286+00:00",
+      "elapsed_seconds": 36617.797
+    },
+    {
+      "run_id": "20261209-142736",
+      "trial_records": 23,
+      "scored_trials": 22,
+      "started_at_utc": "2026-12-09T13:28:05.342019+00:00",
+      "finished_at_utc": "2026-12-09T17:15:17.785261+00:00",
+      "elapsed_seconds": 13632.443
+    },
+    {
+      "run_id": "20261209-181540",
+      "trial_records": 4,
+      "scored_trials": 4,
+      "started_at_utc": "2026-12-09T17:16:06.437331+00:00",
+      "finished_at_utc": "2026-12-09T18:01:58.993846+00:00",
+      "elapsed_seconds": 2752.557
+    }
+  ]
+}

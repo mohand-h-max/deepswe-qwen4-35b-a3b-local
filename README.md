@@ -11,9 +11,24 @@ configs:
   data_files:
   - split: test
     path: data/results.csv
+- config_name: 256k_high
+  data_files:
+  - split: test
+    path: runs/256k-high/data/results.csv
 ---
 
 # DeepSWE 1.1 with Qwen4-35B-A3B on an RTX 3090
+
+| Context | Effort | DeepSWE 1.1 pass@1 | Run files |
+|---|---|---:|---|
+| 131,072 tokens | high | 32.74% (37/113) | [Per-task results](data/results.csv), [run metadata](run.json) |
+| 262,144 tokens | high | **48.67% (55/113)** | [Run report](runs/256k-high/README.md), [per-task results](runs/256k-high/data/results.csv) |
+
+The two runs used the same 113 task IDs, Qwen4-35B-A3B Unsloth UD-IQ4_XS, and the same Strata mtp-1207 settings on a single RTX 3090. The 256K run passed 18 more tasks (+15.93 percentage points). It gained 27 passes and lost 9 on the matched task set. No scored 256K trial exhausted its context, and 13 of the 27 tasks that exhausted it at 128K passed at 256K.
+
+Four infrastructure or operator cancellations were replayed at 256K. The [replay log](runs/256k-high/data/replays.csv) records the affected trials. The 256K folder includes its own [checksums](runs/256k-high/SHA256SUMS), [evaluation journal](runs/256k-high/logs/evaluation.log), and [request-level throughput log](runs/256k-high/logs/strata-throughput.csv).
+
+## 128K run details
 
 **32.74% pass@1 (37/113)** in one independent local run on December 8, 2026.
 The evaluated model was Qwen4-35B-A3B with Unsloth's **UD-IQ4_XS GGUF**,
