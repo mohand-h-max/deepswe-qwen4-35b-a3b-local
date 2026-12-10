@@ -1,5 +1,5 @@
 ---
-pretty_name: "DeepSWE 1.1 — Qwen4-35B-A3B local evaluation"
+pretty_name: "DeepSWE 1.1: Qwen4-35B-A3B at 128K and 256K (high)"
 tags:
 - benchmark
 - evaluation
@@ -19,14 +19,16 @@ configs:
 
 # DeepSWE 1.1 with Qwen4-35B-A3B on an RTX 3090
 
-| Context | Effort | DeepSWE 1.1 pass@1 | Run files |
-|---|---|---:|---|
-| 131,072 tokens | high | 32.74% (37/113) | [Per-task results](data/results.csv), [run metadata](run.json) |
-| 262,144 tokens | high | **48.67% (55/113)** | [Run report](runs/256k-high/README.md), [per-task results](runs/256k-high/data/results.csv) |
+| Context | Effort | DeepSWE 1.1 pass@1 | Standalone report | Hugging Face dataset |
+|---|---|---:|---|---|
+| 131,072 tokens | high | 32.74% (37/113) | [128K report](runs/128k-high/README.md) | [128K high](https://huggingface.co/datasets/MohandH/deepswe-qwen4-35b-a3b-128k-high) |
+| 262,144 tokens | high | **48.67% (55/113)** | [256K report](runs/256k-high/README.md) | [256K high](https://huggingface.co/datasets/MohandH/deepswe-qwen4-35b-a3b-256k-high) |
 
 The two runs used the same 113 task IDs, Qwen4-35B-A3B Unsloth UD-IQ4_XS, and the same Strata mtp-1207 settings on a single RTX 3090. The 256K run passed 18 more tasks (+15.93 percentage points). It gained 27 passes and lost 9 on the matched task set. No scored 256K trial exhausted its context, and 13 of the 27 tasks that exhausted it at 128K passed at 256K.
 
 Four infrastructure or operator cancellations were replayed at 256K. The [replay log](runs/256k-high/data/replays.csv) records the affected trials. The 256K folder includes its own [checksums](runs/256k-high/SHA256SUMS), [evaluation journal](runs/256k-high/logs/evaluation.log), and [request-level throughput log](runs/256k-high/logs/strata-throughput.csv).
+
+For compatibility with existing links and scripts, the original Hugging Face dataset still exposes both CSVs. Its `default` configuration is **128K high**; `256k_high` is **256K high**. Each new dataset above contains only its own run.
 
 ## 128K run details
 
