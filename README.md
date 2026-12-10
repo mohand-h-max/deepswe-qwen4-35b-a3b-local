@@ -30,6 +30,44 @@ Four infrastructure or operator cancellations were replayed at 256K. The [replay
 
 For compatibility with existing links and scripts, the original Hugging Face dataset still exposes both CSVs. Its `default` configuration is **128K high**; `256k_high` is **256K high**. Each new dataset above contains only its own run.
 
+## Side-by-side measurements
+
+Both runs used the same host: **AMD Ryzen 7 7800X3D, NVIDIA GeForce RTX 3090 (24 GiB VRAM), 32 GiB RAM**, Windows 11 Pro with WSL 2. Both used the same Qwen4-35B-A3B UD-IQ4_XS, Strata q4-lite/CUDA 13, int8 KV, mtp-1207, scoring harness, and 113 task IDs. Full settings are in each report.
+
+| Result or timing | 128K high | 256K high |
+| --- | --- | --- |
+| Scored tasks | 113 | 113 |
+| Pass@1 | 32.74% (37/113) | 48.67% (55/113) |
+| Verifier failures | 76 | 58 |
+| Scored trials with agent errors | 28 | 0 |
+| Context-window exhaustions | 27 | 0 |
+| Cancelled attempts replayed | 0 | 4 |
+| Elapsed wall time | 20 h 5 min 56 s | 21 h 9 min 53 s |
+| Median scored trial duration | 527.1 s | 524.7 s |
+
+| Strata server | 128K high | 256K high |
+| --- | --- | --- |
+| Requests logged | 8,500 | 9,360 |
+| Input tokens | 514,619,946 | 653,089,000 |
+| Cached input tokens | 508,759,034 | 646,806,680 |
+| Uncached input tokens | 5,860,912 | 6,282,320 |
+| Cache share | 98.86% | 99.04% |
+| Output tokens | 5,792,504 | 6,137,276 |
+| Largest logged prompt | 130,570 tokens | 239,132 tokens |
+| Prefill throughput (uncached) | 1,973.9 tok/s | 1,828.3 tok/s |
+| Decode throughput | 242.9 tok/s | 236.9 tok/s |
+| MTP draft acceptance | 79.27% | 78.76% |
+
+| Pier agent, scored trials | 128K high | 256K high |
+| --- | --- | --- |
+| Input tokens | 509,517,348 | 646,308,507 |
+| Cached input tokens | 503,658,708 | 640,075,832 |
+| Output tokens | 5,794,315 | 6,084,353 |
+
+The expanded context yielded **18 more passes (+15.93 percentage points)** in this matched single-run comparison. Its 256K server counters include work from the four cancelled attempts; elapsed wall time includes pauses. The median uses one scored trial per task. The two token-accounting sources use different scopes and should not be added.
+
+[Download the paired task comparison CSV](data/comparison-128k-vs-256k-high.csv): **113 rows joined by task ID**, with both rewards, agent status, timing, steps, token counters, and the pass/fail transition. It does not create a pooled benchmark score or replace either original results file.
+
 ## 128K run details
 
 **32.74% pass@1 (37/113)** in one independent local run on December 8, 2026.
