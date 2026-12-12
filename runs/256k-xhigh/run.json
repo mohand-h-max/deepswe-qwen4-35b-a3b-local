@@ -1,0 +1,130 @@
+{
+  "benchmark": {
+    "attempts_per_task": 1,
+    "environment": "Docker on WSL 2; v1.1 isolated verifier",
+    "harness": "mini-swe-agent 2.4.6",
+    "max_concurrent_trials": 1,
+    "name": "DeepSWE",
+    "orchestrator": "Pier 0.3.1",
+    "repo": "https://github.com/datacurve-ai/deep-swe",
+    "revision": "0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea",
+    "tasks": 113,
+    "version": "1.1",
+    "docker_version": "29.9.3"
+  },
+  "model": {
+    "base_repo": "Qwen/Qwen4-35B-A3B",
+    "context_tokens": 262144,
+    "gguf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "name": "Qwen4-35B-A3B",
+    "output_limit_per_request_tokens": 8192,
+    "quantization": "Unsloth UD-IQ4_XS",
+    "reasoning_effort": "xhigh",
+    "source_gguf_revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "runtime": {
+    "cpu": "AMD Ryzen 7 7800X3D",
+    "engine": "Strata (strata-q4-lite, CUDA 13)",
+    "expert_loading": "mmap",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "host_os": "Windows 11 Pro",
+    "kv_cache": "int8",
+    "kv_resident_cells": 32768,
+    "mtp": {
+      "enabled": true,
+      "local_build": "mtp-1207",
+      "minimum_draft_probability": 0.5,
+      "runtime_weights": "native Q8_0/Q8_0",
+      "source_file": "MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf",
+      "source_quantization": "Q8_0",
+      "source_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "source_revision": "400b9113d44de8dfb8541a690aebbeaf8f597d3b",
+      "speculative_tokens": 3
+    },
+    "prefill_batch_tokens": 4096,
+    "ram_gib": 32,
+    "vram_gib": 24,
+    "vram_reserve_mib": 512,
+    "strata_component": "component:strata-q4-lite",
+    "strata_control_version": "0.1.74",
+    "input_modality": "text",
+    "mini_swe_agent_version": "2.4.6"
+  },
+  "runtime_recovery": {
+    "swap_file_bytes": 8589934592,
+    "container_memory_high_bytes": 5905580032,
+    "container_memory_max_bytes": 8589934592,
+    "container_swap_max_bytes": 8589934592
+  },
+  "counts_and_timings": {
+    "task_ids": 113,
+    "binary_verdicts": 112,
+    "passed": 65,
+    "scored_failures": 47,
+    "ungraded_verifier_timeouts": 1,
+    "aggregate_pass_rate_percent": 57.5221,
+    "scored_only_pass_rate_percent": 58.0357,
+    "scored_with_agent_exit_error": 12,
+    "scored_trial_total_seconds": 119372.889,
+    "scored_trial_median_seconds": 865.205,
+    "active_segment_seconds": 128229.366,
+    "first_to_last_trial_wall_seconds": 220214.597612,
+    "between_segment_gaps_seconds": 91985.232,
+    "ungraded_trial_seconds": 6130.280824,
+    "excluded_attempts": 4,
+    "peak_context_tokens_reported_by_pier": 261093
+  },
+  "server_counters_and_rates": {
+    "input_tokens": 1691350355,
+    "cached_input_tokens": 1679684996,
+    "uncached_input_tokens": 11665359,
+    "prefill_ms": 6306177.0,
+    "output_tokens": 11332208,
+    "decode_ms": 48249796.0,
+    "stage_rows": 14492,
+    "cache_share_percent": 99.3103,
+    "max_input_tokens": 261093,
+    "prefill_toks_per_s": 1849.831,
+    "decode_toks_per_s": 234.865
+  },
+  "pier_counters_on_binary_scored_trials": {
+    "pier_input_tokens": 1631684087,
+    "pier_cached_input_tokens": 1620321549,
+    "pier_output_tokens": 10989548
+  },
+  "paired_comparison": {
+    "128k_high": {
+      "matched_binary_verdicts": 112,
+      "transitions": {
+        "both_pass": 28,
+        "both_fail": 38,
+        "gain": 37,
+        "regression": 9
+      },
+      "median_duration_delta_seconds": 363.207,
+      "total_duration_delta_seconds": 48306.619
+    },
+    "256k_high": {
+      "matched_binary_verdicts": 112,
+      "transitions": {
+        "both_pass": 37,
+        "regression": 18,
+        "both_fail": 29,
+        "gain": 28
+      },
+      "median_duration_delta_seconds": 320.644,
+      "total_duration_delta_seconds": 48291.345
+    }
+  },
+  "baseline_comparison_commit": "29c448e9b9d5f5f848f210cda430e364aade2084",
+  "notes": {
+    "selection": "Solo local benchmark; the same 113 task IDs as both High runs, five segments and one retained status row per ID.",
+    "ungraded": "A verifier timeout has an empty raw reward and blank test counts; only the full-suite aggregate gives it zero credit.",
+    "durations": "Sum of observed active segment windows includes interrupted work. Scored-trial total excludes ungraded and interrupted rows. First-to-last wall time includes gaps.",
+    "server_scope": "Numeric Strata stage rows across the five segments, including interrupted work. Stages are not necessarily HTTP requests; rates use summed stage time.",
+    "runtime_recovery": "WSL service timeouts stopped two segments without an additional verdict. The last segment used adjusted WSL/container memory settings, so this is not a controlled effort-only experiment."
+  }
+}

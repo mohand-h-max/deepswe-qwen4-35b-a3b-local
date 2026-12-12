@@ -73,3 +73,7 @@ The two counters come from different sources; they are not added together.
 - [Checksums](../../SHA256SUMS)
 
 [128K dataset on Hugging Face](https://huggingface.co/datasets/MohandH/deepswe-qwen4-35b-a3b-128k-high) · [256K high report](../256k-high/README.md) · [Side-by-side comparison](../../README.md#side-by-side-measurements)
+
+## Related xhigh run
+
+[Standalone 256K xhigh report](../256k-xhigh/README.md) · [Hugging Face dataset](https://huggingface.co/datasets/MohandH/deepswe-qwen4-35b-a3b-256k-xhigh) · [Three-run task comparison](../../data/comparison-128k-high-vs-256k-high-vs-256k-xhigh.csv)

@@ -23,14 +23,29 @@ configs:
 |---|---|---:|---|---|
 | 131,072 tokens | high | 32.74% (37/113) | [128K report](runs/128k-high/README.md) | [128K high](https://huggingface.co/datasets/MohandH/deepswe-qwen4-35b-a3b-128k-high) |
 | 262,144 tokens | high | **48.67% (55/113)** | [256K report](runs/256k-high/README.md) | [256K high](https://huggingface.co/datasets/MohandH/deepswe-qwen4-35b-a3b-256k-high) |
+| 262,144 tokens | xhigh | **57.52% (65/113)** | [256K xhigh report](runs/256k-xhigh/README.md) | [256K xhigh](https://huggingface.co/datasets/MohandH/deepswe-qwen4-35b-a3b-256k-xhigh) |
 
-The two runs used the same 113 task IDs, Qwen4-35B-A3B Unsloth UD-IQ4_XS, and the same Strata mtp-1207 settings on a single RTX 3090. The 256K run passed 18 more tasks (+15.93 percentage points). It gained 27 passes and lost 9 on the matched task set. No scored 256K trial exhausted its context, and 13 of the 27 tasks that exhausted it at 128K passed at 256K.
+The two High runs used the same 113 task IDs, Qwen4-35B-A3B Unsloth UD-IQ4_XS, and the same Strata mtp-1207 settings on a single RTX 3090. The 256K run passed 18 more tasks (+15.93 percentage points). It gained 27 passes and lost 9 on the matched task set. No scored 256K trial exhausted its context, and 13 of the 27 tasks that exhausted it at 128K passed at 256K.
 
 Four infrastructure or operator cancellations were replayed at 256K. The [replay log](runs/256k-high/data/replays.csv) records the affected trials. The 256K folder includes its own [checksums](runs/256k-high/SHA256SUMS), [evaluation journal](runs/256k-high/logs/evaluation.log), and [request-level throughput log](runs/256k-high/logs/strata-throughput.csv).
 
 For compatibility with existing links and scripts, the original Hugging Face dataset still exposes both CSVs. Its `default` configuration is **128K high**; `256k_high` is **256K high**. Each new dataset above contains only its own run.
 
-## Side-by-side measurements
+## Three-run comparison
+
+| Configuration | Passed / 113 | Pass rate | Binary verdicts | Median scored time |
+| --- | ---: | ---: | ---: | ---: |
+| 128K high | 37/113 | 32.74% | 113 | 527.1 s |
+| 256K high | 55/113 | 48.67% | 113 | 524.7 s |
+| 256K xhigh | **65/113** | **57.52%** | 112 | 865.2 s |
+
+All three configurations target the same 113 task IDs. Xhigh recorded 65 passes, 47 scored failures and one verifier timeout without a verdict. The timeout earns zero credit only in the full-suite aggregate. The raw verifier reward and test counts for that task are missing, not zero. The scored-only rate is 65/112 (58.04%).
+
+On the 112 task IDs with a binary verdict in all three runs, High 128K passed 37, High 256K passed 55 and Xhigh passed 65. Against 256K high, xhigh gained 28 passes, lost 18 and left 66 outcomes unchanged (37 shared passes, 29 shared failures). It took a median **320.6 s more per matched scored task**. That is the median of task-by-task time differences, not the difference between the two overall medians.
+
+[Download the three-run comparison CSV](data/comparison-128k-high-vs-256k-high-vs-256k-xhigh.csv). The [original High-only comparison](data/comparison-128k-vs-256k-high.csv) stays available without changes.
+
+## Side-by-side measurements for both High runs
 
 Both runs used the same host: **AMD Ryzen 7 7800X3D, NVIDIA GeForce RTX 3090 (24 GiB VRAM), 32 GiB RAM**, Windows 11 Pro with WSL 2. Both used the same Qwen4-35B-A3B UD-IQ4_XS, Strata q4-lite/CUDA 13, int8 KV, mtp-1207, scoring harness, and 113 task IDs. Full settings are in each report.
 

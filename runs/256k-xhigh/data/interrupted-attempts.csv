@@ -1,0 +1,5 @@
+task_id,segment,reason,scored_segment
+kea-atomic-signal-selectors,segment-1,voluntary_pause,segment-2
+returns-validated-error-accumulation,segment-2,voluntary_pause,segment-3
+scc-bounded-memory-spilling,segment-3,WSL/Service/WSAETIMEDOUT,segment-5
+scc-bounded-memory-spilling,segment-4,WSL/Service/WSAETIMEDOUT,segment-5
